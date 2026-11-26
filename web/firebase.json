@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "**/.*"],
+    "rewrites": [
+      {
+        "source": "/join",
+        "destination": "/join.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="56dp"
+    android:viewportWidth="48"
+    android:viewportHeight="56">
+    
+    <!-- Outer Drop Pin -->
+    <path
+        android:fillColor="@color/theme_navy"
+        android:pathData="M24,0 C10.745,0 0,10.745 0,24 c0,15 24,32 24,32 s24,-17 24,-32 C48,10.745 37.255,0 24,0 z"/>
+
+
+        
+    <!-- Inner White Circle for Avatar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,24m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0"/>
+        
+    <!-- User Icon Placeholder -->
+    <path
+        android:fillColor="#BDBDBD"
+        android:pathData="M24,14c-3.3,0 -6,2.7 -6,6s2.7,6 6,6 6,-2.7 6,-6 -2.7,-6 -6,-6zM24,28c-4.4,0 -13,2.2 -13,6.6V38h26v-3.4c0,-4.4 -8.6,-6.6 -13,-6.6z"/>
+</vector>

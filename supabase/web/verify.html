@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MySOS Haven</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f5f5f5;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+    .card{background:#fff;border-radius:20px;padding:40px 32px;max-width:420px;width:100%;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,0.10)}
+    .header{border-radius:12px;padding:20px;margin-bottom:28px}
+    .header h2{color:#fff;font-size:20px;letter-spacing:0.5px}
+    .header p{color:rgba(255,255,255,0.8);font-size:12px;margin-top:4px}
+    .icon-wrap{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+    .icon-wrap span{font-size:34px;font-weight:bold}
+    h1{color:#1a1a1a;font-size:22px;margin-bottom:12px}
+    p{color:#666;line-height:1.7;font-size:15px;margin-bottom:20px}
+    .note{border-radius:10px;padding:14px 16px;font-size:13px;font-weight:bold}
+    .footer{margin-top:28px;color:#bbb;font-size:11px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header" id="header">
+      <h2>MySOS Haven</h2>
+      <p>Your Personal Safety Companion</p>
+    </div>
+    <div class="icon-wrap" id="iconWrap"><span id="icon"></span></div>
+    <h1 id="title"></h1>
+    <p id="message"></p>
+    <div class="note" id="note" style="display:none">
+      Return to the MySOS Haven app and tap<br><strong>"I've Verified My Email"</strong>
+    </div>
+    <div class="footer">&copy; 2026 MySOS Haven</div>
+  </div>
+  <script>
+    var p = new URLSearchParams(window.location.search);
+    var success = p.get('status') === 'success';
+    var accent = success ? '#6B4EFF' : '#e53935';
+    var bgAccent = success ? '#EDE9FF' : '#FFEBEE';
+
+    document.getElementById('header').style.background = accent;
+    document.getElementById('iconWrap').style.background = bgAccent;
+    document.getElementById('icon').style.color = accent;
+    document.getElementById('icon').textContent = success ? '✓' : '✗';
+    document.getElementById('title').textContent = p.get('title') || '';
+    document.getElementById('message').textContent = p.get('message') || '';
+
+    if (success) {
+      var note = document.getElementById('note');
+      note.style.display = 'block';
+      note.style.background = bgAccent;
+      note.style.color = accent;
+    }
+  </script>
+</body>
+</html>

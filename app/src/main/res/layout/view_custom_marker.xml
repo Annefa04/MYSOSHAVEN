@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:clipChildren="false">
+
+    <!-- Floating Bubble (Pill Style) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@drawable/bg_pill_grey_light"
+        android:backgroundTint="@color/white"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:elevation="6dp"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/tvMarkerText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Just now"
+            android:textColor="@color/textColorDark"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+
+        <!-- Activity status badge -->
+        <TextView
+            android:id="@+id/tvActivityBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🧍 Still"
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_pill_grey_light"
+            android:backgroundTint="@color/nav_icon_inactive"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:layout_marginTop="4dp"/>
+
+    </LinearLayout>
+
+    <!-- Avatar Pin -->
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="70dp">
+
+        <!-- Pin shape — contains white circle + person icon inside -->
+        <ImageView
+            android:id="@+id/ivMarkerProfile"
+            android:layout_width="60dp"
+            android:layout_height="70dp"
+            android:src="@drawable/ic_custom_map_marker"/>
+
+        <!-- Profile photo overlay — sits inside the white circle of the pin.
+             No background/clipToOutline: bitmap is pre-cropped circular by makeCircularBitmap()
+             so off-screen view.draw() renders it correctly without hardware-bitmap issues. -->
+        <ImageView
+            android:id="@+id/ivMarkerProfilePhoto"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="7dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <!-- Battery pill sits at the bottom of the pin -->
+        <TextView
+            android:id="@+id/tvMarkerBattery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:text="90%"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_pill_purple_light"
+            android:backgroundTint="@color/green_safe"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:elevation="4dp"/>
+
+    </FrameLayout>
+
+</LinearLayout>

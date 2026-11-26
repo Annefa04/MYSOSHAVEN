@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Safety Circle – MySOS Haven</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #F7F3E9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .emoji { font-size: 56px; margin-bottom: 16px; }
+        h1 { color: #170C79; font-size: 22px; margin-bottom: 8px; }
+        p  { color: #5E5E5E; font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
+        .btn {
+            display: block;
+            background: #170C79;
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        .btn:active { opacity: 0.85; }
+        .note { font-size: 12px; color: #9CA3AF; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji">🛡️</div>
+        <h1>MySOS Haven</h1>
+        <p id="msg">Opening your safety circle…</p>
+        <a id="openBtn" class="btn" href="#">Open in App</a>
+        <p class="note" id="note">
+            Make sure MySOS Haven is installed on your device.
+        </p>
+    </div>
+
+    <script>
+        const token = new URLSearchParams(window.location.search).get('token');
+
+        if (!token) {
+            document.getElementById('msg').textContent = 'Invalid invite link. Please ask for a new one.';
+            document.getElementById('openBtn').style.display = 'none';
+        } else {
+            const appUrl = 'mysoshaven://join?token=' + encodeURIComponent(token);
+            document.getElementById('openBtn').href = appUrl;
+
+            // Auto-open the app after a short delay
+            setTimeout(function () {
+                window.location.href = appUrl;
+            }, 600);
+        }
+    </script>
+</body>
+</html>

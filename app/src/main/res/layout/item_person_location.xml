@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="12dp"
+    android:paddingHorizontal="16dp"
+    android:gravity="center_vertical"
+    android:background="@color/white">
+
+    <!-- Avatar with overlapping battery pill -->
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="64dp">
+
+        <ImageView
+            android:id="@+id/ivAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|center_horizontal"
+            android:src="@drawable/ic_nav_profile"
+            android:background="@drawable/bg_gray_rounded"
+            android:scaleType="centerCrop"
+            android:clipToOutline="true"/>
+
+        <!-- Battery Pill -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:background="@drawable/bg_battery_pill"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="8dp"
+                android:background="@color/green_safe"
+                android:layout_marginEnd="4dp"/>
+
+            <TextView
+                android:id="@+id/tvBattery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="73%"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="@color/textColorDark"/>
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="biha"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/textColorDark"/>
+
+            <ImageView
+                android:id="@+id/ivStatusIcon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="6dp"
+                android:visibility="gone"
+                android:src="@drawable/ic_signal_off"/>
+
+            <!-- Activity badge pill -->
+            <TextView
+                android:id="@+id/tvActivityStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="🧍 Still"
+                android:textSize="10sp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_pill_grey_light"
+                android:backgroundTint="@color/nav_icon_inactive"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvLocationText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="At ftmk"
+            android:textSize="14sp"
+            android:textColor="@color/textColorGrey"
+            android:layout_marginTop="2dp"/>
+            
+        <TextView
+            android:id="@+id/tvTimeSince"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Since 7:58 am"
+            android:textSize="13sp"
+            android:textColor="@color/textColorGrey"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/ivHeart"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_heart_outline"
+        android:tint="@color/primary_light"
+        android:layout_marginStart="12dp"/>
+
+</LinearLayout>

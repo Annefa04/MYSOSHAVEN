@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Header section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Step 1 of 4"
+            android:textColor="@color/textColorDark"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Basic Information"
+            android:textColor="@color/textColorGrey"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Progress Bars -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal">
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/primaryPurple" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/toggleGreyBg" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/toggleGreyBg" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/toggleGreyBg" />
+    </LinearLayout>
+
+    <!-- Full Name -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full Name *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_email" android:tint="@color/textColorGrey" />
+        <EditText android:id="@+id/etRegisterName" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="8dp" android:background="@android:color/transparent" android:hint="Enter your full name" android:inputType="textPersonName" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Email Address -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Email Address *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_email" android:tint="@color/textColorGrey" />
+        <EditText android:id="@+id/etRegisterEmail" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="8dp" android:background="@android:color/transparent" android:hint="your.email@example.com" android:inputType="textEmailAddress" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Password -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Password *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_lock" android:tint="@color/textColorGrey" />
+        <EditText android:id="@+id/etRegisterPassword" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:background="@android:color/transparent" android:hint="Minimum 8 characters" android:inputType="textPassword" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="13sp" />
+        <ImageView android:id="@+id/ivToggleRegisterPassword" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="8dp" android:src="@drawable/ic_eye_off" />
+    </LinearLayout>
+
+    <!-- Confirm Password -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Confirm Password *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_lock" android:tint="@color/textColorGrey" />
+        <EditText android:id="@+id/etRegisterConfirm" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:background="@android:color/transparent" android:hint="Re-enter password" android:inputType="textPassword" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="13sp" />
+        <ImageView android:id="@+id/ivToggleRegisterConfirm" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="8dp" android:src="@drawable/ic_eye_off" />
+    </LinearLayout>
+
+    <!-- Continue Button -->
+    <FrameLayout android:id="@+id/btnContinueStep1" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="32dp" android:background="@drawable/bg_button_primary">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Continue" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold" />
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_marginStart="8dp" android:src="@drawable/ic_arrow_right" android:tint="@color/white" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

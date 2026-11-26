@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:pathData="M20,21v-2a4,4 0,0 0,-4,-4H8a4,4 0,0 0,-4,4v2"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#111827"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"/>
+  <!-- circle cx=12 cy=7 r=4 -> path M12,3 A4,4 0 1,0 12,11 A4,4 0 1,0 12,3 -->
+  <path
+      android:pathData="M12,3A 4,4 0 1,0 12,11A 4,4 0 1,0 12,3z"
+      android:strokeWidth="2"
+      android:fillColor="#00000000"
+      android:strokeColor="#111827"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"/>
+</vector>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Step 2 of 4" android:textColor="@color/textColorDark" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personal Details" android:textColor="@color/textColorGrey" android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="8dp" android:layout_marginBottom="24dp" android:orientation="horizontal">
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/primaryPurple" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/primaryPurple" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/toggleGreyBg" android:layout_marginEnd="4dp" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/toggleGreyBg" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Phone Number *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <EditText android:id="@+id/etRegisterPhone" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:hint="+60 12-345 6789" android:inputType="phone" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Gender *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <Spinner
+        android:id="@+id/spinnerGender"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:hint="Select Gender"
+        android:textColorHint="@color/textColorGrey"
+        android:background="@drawable/bg_input"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:spinnerMode="dropdown"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Date of Birth *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <EditText
+            android:id="@+id/etRegisterDOB"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:hint="YYYY-MM-DD"
+            android:inputType="phone"
+            android:maxLength="10"
+            android:textColor="@color/textColorDark"
+            android:textColorHint="@color/textColorGrey"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Address *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <EditText android:id="@+id/etRegisterAddress" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:hint="Street address" android:inputType="textPostalAddress" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="City *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+
+                <EditText
+                    android:id="@+id/etRegisterCity"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:hint="Durian Tunggal"
+                    android:textColor="@color/textColorDark"
+                    android:textColorHint="@color/textColorGrey"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Postcode *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                <EditText android:id="@+id/etRegisterPostcode" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:hint="75000" android:inputType="number" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="State *" android:textColor="@color/textColorDark" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+        <EditText android:id="@+id/etRegisterState" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:hint="Melaka" android:inputType="textPostalAddress" android:textColor="@color/textColorDark" android:textColorHint="@color/textColorGrey" android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/btnBackStep2" android:layout_width="wrap_content" android:layout_height="48dp" android:background="@drawable/bg_toggle_container" android:paddingHorizontal="24dp" android:layout_marginEnd="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="Back" android:textColor="@color/textColorDark" android:textSize="16sp" android:textStyle="bold" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/btnContinueStep2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:background="@drawable/bg_button_primary">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Continue" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold" />
+                <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_marginStart="8dp" android:src="@drawable/ic_arrow_right" android:tint="@color/white" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

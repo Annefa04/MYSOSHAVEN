@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_dark"
+    android:keepScreenOn="true">
+
+    <!-- Top pill badge: EMERGENCY -->
+    <LinearLayout
+        android:id="@+id/llBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_emergency_badge"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:layout_marginTop="48dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@android:drawable/ic_dialog_alert"
+            app:tint="@color/red_sos"
+            android:contentDescription="Alert"
+            android:layout_marginEnd="6dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="EMERGENCY DETECTED"
+            android:textColor="@color/red_sos"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"/>
+    </LinearLayout>
+
+    <!-- Anomaly reason -->
+    <TextView
+        android:id="@+id/tvAnomalyReason"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Anomaly Detected"
+        android:textColor="@color/theme_beige"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingHorizontal="32dp"
+        android:layout_marginTop="14dp"
+        app:layout_constraintTop_toBottomOf="@id/llBadge"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Circular Countdown Timer -->
+    <FrameLayout
+        android:id="@+id/flTimerContainer"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="28dp"
+        app:layout_constraintTop_toBottomOf="@id/tvAnomalyReason"
+        app:layout_constraintBottom_toTopOf="@id/tvInstruction"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.5">
+
+        <!-- Outer glow ring (navy card background) -->
+        <View
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_circle_navy"/>
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/pbCountdownCircle"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="center"
+            android:indeterminate="false"
+            android:max="15"
+            android:progress="15"
+            app:indicatorSize="210dp"
+            app:trackThickness="12dp"
+            app:indicatorColor="@color/red_sos"
+            app:trackColor="@color/theme_teal_light"
+            app:trackCornerRadius="6dp"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvCountdownNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="15"
+                android:textColor="@color/white"
+                android:textSize="76sp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="seconds"
+                android:textColor="@color/theme_teal_light"
+                android:textSize="13sp"
+                android:letterSpacing="0.06"/>
+
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Instruction -->
+    <TextView
+        android:id="@+id/tvInstruction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="SOS will be sent automatically if you do not respond."
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:paddingHorizontal="32dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/btnCancelAlert"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- I AM SAFE Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCancelAlert"
+        android:layout_width="0dp"
+        android:layout_height="58dp"
+        android:text="I AM SAFE (Cancel)"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/green_safe"
+        app:cornerRadius="29dp"
+        app:elevation="6dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="44dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

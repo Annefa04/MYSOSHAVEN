@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundGrey"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="16dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_chevron_right"
+                android:rotation="180"
+                android:background="@drawable/bg_pill_purple_light"
+                android:backgroundTint="@color/toggleGreyBg"
+                android:padding="10dp"
+                app:tint="@color/textColorDark" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sensor Debug"
+                    android:textColor="@color/textColorDark"
+                    android:textStyle="bold"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/tvSource"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Waiting for telemetry..."
+                    android:textColor="@color/textColorGrey"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Status banner -->
+        <LinearLayout
+            android:id="@+id/bannerStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_card_rounded"
+            android:backgroundTint="@color/green_safe">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="NORMAL"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvGate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- X / Y / Z -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_card_rounded"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="X" android:textColor="@color/textColorGrey" android:textSize="12sp" />
+                <TextView android:id="@+id/tvX" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/textColorDark" android:textStyle="bold" android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Y" android:textColor="@color/textColorGrey" android:textSize="12sp" />
+                <TextView android:id="@+id/tvY" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/textColorDark" android:textStyle="bold" android:textSize="18sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Z" android:textColor="@color/textColorGrey" android:textSize="12sp" />
+                <TextView android:id="@+id/tvZ" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/textColorDark" android:textStyle="bold" android:textSize="18sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Magnitude -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_rounded"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="|a| — resultant magnitude"
+                android:textColor="@color/textColorGrey"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvMagnitude"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.00 m/s²"
+                android:textColor="@color/textColorDark"
+                android:textStyle="bold"
+                android:textSize="32sp" />
+
+            <ProgressBar
+                android:id="@+id/progressMagnitude"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="12dp"
+                android:max="1000"
+                android:progress="0" />
+
+            <TextView
+                android:id="@+id/tvThresholds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Fall ≥ 25.0 m/s²   •   Crash ≥ 39.2 m/s² (4g, IN_VEHICLE)"
+                android:textColor="@color/textColorGrey"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Footer note -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Reflects whatever is currently feeding SmartAlertEngine — live accelerometer, a REPLAY_FALL_DATASET/REPLAY_HR_DATASET run, or a synthetic REPLAY_* sequence."
+            android:textColor="@color/textColorGrey"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+</ScrollView>
